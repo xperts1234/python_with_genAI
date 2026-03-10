@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python with Generative AI - Xpert Champ x Think Champ</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --dark-bg: #0f0f1e;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --text-light: #ffffff;
+            --text-muted: #b8bcc8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        /* --- New Dashboard Navbar --- */
+        .dashboard-nav {
+            background: rgba(15, 15, 30, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1050;
+        }
+
+        .nav-brand {
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-brand .brand-highlight {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-brand .brand-secondary {
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .nav-menu a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: #fff;
+        }
+
+        .nav-cta {
+            background: var(--primary-gradient);
+            color: #fff !important;
+            padding: 8px 20px;
+            border-radius: 50px;
+        }
+
+        /* Enhanced Hero Section */
+        .hero-section {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f0f1e 0%, #1a1a3e 50%, #16213e 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            padding-top: 80px; /* Space for fixed nav */
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(118, 75, 162, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(79, 172, 254, 0.1) 0%, transparent 50%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            33% { transform: translateY(-20px) rotate(1deg); }
+            66% { transform: translateY(10px) rotate(-1deg); }
+        }
+
+        .hero-content-wrapper {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-left {
+            animation: slideInLeft 1s ease-out;
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .hero-right {
+            animation: slideInRight 1s ease-out;
+            position: relative;
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .collab-banner {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .batch-banner {
+            background: linear-gradient(90deg, #ff6b6b, #ff8e53);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #f093fb 50%, #4facfe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(102, 126, 234, 0.5);
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .price-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .price-label {
+            font-size: 1rem;
+            color: #ffd700;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .price-tag {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #4ade80;
+            margin-right: 15px;
+        }
+
+        .original-price {
+            font-size: 1.5rem;
+            color: #888;
+            text-decoration: line-through;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .btn-hero {
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-enroll {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-enroll:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+            color: white;
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+            color: white;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(37, 211, 102, 0.6);
+            color: white;
+        }
+
+        .hero-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .hero-feature {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .hero-feature:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .hero-feature i {
+            font-size: 1.5rem;
+            color: #667eea;
+        }
+
+        /* Right Side Visual */
+        .hero-visual {
+            position: relative;
+            height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ai-orb {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.8) 0%, rgba(118, 75, 162, 0.6) 50%, transparent 70%);
+            border-radius: 50%;
+            position: relative;
+            animation: rotate 20s linear infinite;
+            box-shadow: 0 0 100px rgba(102, 126, 234, 0.5);
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .ai-core {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 50px rgba(102, 126, 234, 0.8);
+        }
+
+        .ai-core i {
+            font-size: 4rem;
+            color: white;
+            animation: pulse 2s infinite;
+        }
+
+        .floating-icons {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .floating-icon {
+            position: absolute;
+            font-size: 2rem;
+            color: #667eea;
+            animation: floatIcon 6s ease-in-out infinite;
+        }
+
+        .floating-icon:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; }
+        .floating-icon:nth-child(2) { top: 30%; right: 10%; animation-delay: 1s; }
+        .floating-icon:nth-child(3) { bottom: 30%; left: 15%; animation-delay: 2s; }
+        .floating-icon:nth-child(4) { bottom: 20%; right: 15%; animation-delay: 3s; }
+
+        @keyframes floatIcon {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-20px) scale(1.1); }
+        }
+
+        /* Timer Section */
+        .timer-section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .timer-title {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: #ffd700;
+        }
+
+        .timer-display {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .timer-unit {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 15px 20px;
+            min-width: 80px;
+        }
+
+        .timer-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #4ade80;
+        }
+
+        .timer-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 5px;
+        }
+
+        /* Other Sections */
+        .features-section, .syllabus-section, .projects-section, .testimonials-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #0f0f1e 0%, #1a1a3e 100%);
+        }
+
+        .section-title {
+            font-weight: 800;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .feature-card, .project-card, .testimonial-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .feature-card:hover, .project-card:hover, .testimonial-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.3);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .feature-icon, .project-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background: #0a0a1a;
+            padding: 50px 0 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li { margin-bottom: 10px; }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover { color: #667eea; }
+
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            margin-right: 10px;
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-muted);
+        }
+
+        /* Floating WhatsApp Button */
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.5);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .floating-whatsapp:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(37, 211, 102, 0.7);
+            color: white;
+        }
+
+        /* Scroll to Top Button */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+            border: none;
+        }
+
+        .scroll-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.5);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-content-wrapper {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+            .hero-title { font-size: 2.5rem; }
+            .hero-visual { height: 400px; }
+            .ai-orb { width: 300px; height: 300px; }
+            .nav-menu { display: none; }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2rem; }
+            .hero-features { grid-template-columns: 1fr; }
+            .timer-display { flex-wrap: wrap; }
+            .hero-buttons { flex-direction: column; }
+            .btn-hero { width: 100%; justify-content: center; }
+        }
+
+        /* Syllabus Tabs */
+        .syllabus-tabs .nav-link {
+            color: var(--text-muted);
+            border: none;
+            background: rgba(255, 255, 255, 0.05);
+            margin-right: 10px;
+            border-radius: 10px;
+            padding: 12px 24px;
+            transition: all 0.3s ease;
+        }
+
+        .syllabus-tabs .nav-link.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .syllabus-tabs .nav-link:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .week-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .week-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #667eea;
+        }
+
+        .day-item {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 3px solid #667eea;
+        }
+
+        .day-title {
+            font-weight: 600;
+            color: #4facfe;
+            margin-bottom: 5px;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .cta-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .cta-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Dashboard Navigation -->
+    <nav class="dashboard-nav">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <a href="#" class="nav-brand">
+                    <span class="brand-highlight">Xpert Champ</span>
+                    <span class="brand-secondary">x Think Champ</span>
+                </a>
+                <div class="nav-menu d-flex align-items-center">
+                    <a href="#features">Features</a>
+                    <a href="#syllabus">Syllabus</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#contact">Contact</a>
+                    <!-- Updated Registration Link -->
+                    <a href="https://forms.gle/7hMKR76kkDAcHTat5" target="_blank" class="nav-cta">Enroll Now</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="hero-content-wrapper">
+            <div class="hero-left">
+                <div class="collab-banner">
+                    <i class="fas fa-handshake"></i> A Collaboration Initiative
+                </div>
+                <br>
+                
+                <div class="batch-banner">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Next Batch: March 23rd, 2026</span>
+                    <i class="fas fa-fire"></i>
+                </div>
+                
+                <h1 class="hero-title">Master Python & Generative AI</h1>
+                <p class="hero-subtitle">Transform Your Career with AI-Powered Skills • Real-World Projects • Expert Mentorship</p>
+                
+                <div class="price-container">
+                    <div class="price-label">
+                        <i class="fas fa-bolt"></i> Limited Time Offer - Early Bird Discount
+                    </div>
+                    <div>
+                        <span class="price-tag">₹199</span>
+                        <span class="original-price">₹9999</span>
+                    </div>
+                </div>
+                
+                <div class="hero-buttons">
+                    <!-- Updated Registration Link -->
+                    <a href="https://forms.gle/7hMKR76kkDAcHTat5" target="_blank" class="btn-hero btn-enroll">
+                        <i class="fas fa-rocket"></i> Register Now
+                    </a>
+                    <!-- Updated WhatsApp Number -->
+                    <a href="https://wa.me/919492321556" target="_blank" class="btn-hero btn-whatsapp">
+                        <i class="fab fa-whatsapp"></i> WhatsApp Us
+                    </a>
+                </div>
+                
+                <div class="hero-features">
+                    <div class="hero-feature">
+                        <i class="fas fa-certificate"></i>
+                        <div>
+                            <strong>Dual Certification</strong><br>
+                            <small>Training + Internship</small>
+                        </div>
+                    </div>
+                    <div class="hero-feature">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <strong>Online Live</strong><br>
+                            <small>Interactive Sessions</small>
+                        </div>
+                    </div>
+                    <div class="hero-feature">
+                        <i class="fas fa-project-diagram"></i>
+                        <div>
+                            <strong>5 AI Projects</strong><br>
+                            <small>Build Your Portfolio</small>
+                        </div>
+                    </div>
+                    <div class="hero-feature">
+                        <i class="fas fa-award"></i>
+                        <div>
+                            <strong>AICTE Recognized</strong><br>
+                            <small>Nationally Certified</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timer-section">
+                    <div class="timer-title">
+                        <i class="fas fa-hourglass-half"></i> Registration Closes In:
+                    </div>
+                    <div class="timer-display" id="timer">
+                        <div class="timer-unit">
+                            <div class="timer-value" id="days">00</div>
+                            <div class="timer-label">Days</div>
+                        </div>
+                        <div class="timer-unit">
+                            <div class="timer-value" id="hours">00</div>
+                            <div class="timer-label">Hours</div>
+                        </div>
+                        <div class="timer-unit">
+                            <div class="timer-value" id="minutes">00</div>
+                            <div class="timer-label">Minutes</div>
+                        </div>
+                        <div class="timer-unit">
+                            <div class="timer-value" id="seconds">00</div>
+                            <div class="timer-label">Seconds</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-right">
+                <div class="hero-visual">
+                    <div class="ai-orb">
+                        <div class="ai-core">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                    </div>
+                    <div class="floating-icons">
+                        <div class="floating-icon"><i class="fas fa-robot"></i></div>
+                        <div class="floating-icon"><i class="fas fa-code"></i></div>
+                        <div class="floating-icon"><i class="fas fa-chart-line"></i></div>
+                        <div class="floating-icon"><i class="fas fa-microchip"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 section-title">Why Choose Our AI Workshop?</h2>
+                <p class="lead text-muted">A collaborative effort by Xpert Champ & Think Champ to provide the best learning experience</p>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3>Generative AI Focus</h3>
+                        <p>Master cutting-edge AI technologies including ChatGPT, GPT-4, DALL-E, and more</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <h3>Expert Trainer</h3>
+                        <p>Learn from a Senior Founder and CEO with 9+ years of AI industry experience</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <h3>AICTE Recognized</h3>
+                        <p>Nationally recognized certification platform with government approval</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3>Hands-On Coding</h3>
+                        <p>Write real AI code from day 1 with practical exercises</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h3>AI Tools Mastery</h3>
+                        <p>Learn Hugging Face, Transformers, Gradio, and deployment techniques</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h3>From Scratch</h3>
+                        <p>No prior knowledge required. We start from Python basics</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Syllabus Section -->
+    <section class="syllabus-section" id="syllabus">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 section-title">Course Syllabus</h2>
+                <p class="lead text-muted">Comprehensive curriculum covering Python and Generative AI</p>
+            </div>
+            
+            <ul class="nav nav-tabs syllabus-tabs justify-content-center" id="syllabusTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="month1-tab" data-bs-toggle="tab" data-bs-target="#month1" type="button" role="tab" aria-controls="month1" aria-selected="true">Month 1: Training Phase</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="month2-tab" data-bs-toggle="tab" data-bs-target="#month2" type="button" role="tab" aria-controls="month2" aria-selected="false">Month 2: Internship Phase</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="deliverables-tab" data-bs-toggle="tab" data-bs-target="#deliverables" type="button" role="tab" aria-controls="deliverables" aria-selected="false">Internship Deliverables</button>
+                </li>
+            </ul>
+            
+            <div class="tab-content mt-4" id="syllabusTabContent">
+                <div class="tab-pane fade show active" id="month1" role="tabpanel" aria-labelledby="month1-tab">
+                    <div class="week-card">
+                        <h3 class="week-title">Week 1: Python Fundamentals</h3>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="day-item">
+                                    <div class="day-title">Day 1: Introduction to Python</div>
+                                    <p>Installation of Python and IDE, Variables and Data Types</p>
+                                </div>
+                                <div class="day-item">
+                                    <div class="day-title">Day 2: Operators in Python</div>
+                                    <p>User Input, Type Casting</p>
+                                </div>
+                                <div class="day-item">
+                                    <div class="day-title">Day 3: Conditional Statements</div>
+                                    <p>if else, nested conditions</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="day-item">
+                                    <div class="day-title">Day 4: Loops</div>
+                                    <p>for loop, while loop</p>
+                                </div>
+                                <div class="day-item">
+                                    <div class="day-title">Day 5: Functions in Python</div>
+                                    <p>Arguments and Return Values</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="week-card">
+                        <h3 class="week-title">Week 2: Python for Data Handling</h3>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="day-item">
+                                    <div class="day-title">Day 6: Lists, Tuples, Sets</div>
+                                </div>
+                                <div class="day-item">
+                                    <div class="day-title">Day 7: Dictionaries</div>
+                                    <p>Dictionary Operations</p>
+                                </div>
+                                <div class="day-item">
+                                    <div class="day-title">Day 8: File Handling</div>
+                                    <p>Reading and Writing Files</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="day-item">
+                                    <div class="day-title">Day 9: Exception Handling</div>
+                                    <p>Try Except</p>
+                                </div>
+                                <div class="day-item">
+                                    <div class="day-title">Day 10: Mini Project</div>
+                                    <p>Student Management System using Python</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="week-card">
+                        <h3 class="week-title">Week 3: Data Science Foundations</h3>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="day-item">
+                                    <div class="day-title">Day 11: Introduction to Data Science</div>
+                                </div>
+                                <div class="day-item">
+                                    <div class="day-title">Day 12: NumPy Basics</div>
+                                </div>
+                                <div class="day-item">
+                                    <div class="day-title">Day 13: Pandas Data Analysis</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="day-item">
+                                    <div class="day-title">Day 14: Data Visualization</div>
+                                    <p>Matplotlib, Seaborn</p>
+                                </div>
+                                <div class="day-item">
+                                    <div class="day-title">Day 15: Mini Project</div>
+                                    <p>Sales Data Analysis using Python</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="week-card">
+                        <h3 class="week-title">Week 4: Generative AI Fundamentals</h3>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="day-item">
+                                    <div class="day-title">Day 16: Introduction to Artificial Intelligence</div>
+                                </div>
+                                <div class="day-item">
+                                    <div class="day-title">Day 17: Introduction to Machine Learning</div>
+                                </div>
+                                <div class="day-item">
+                                    <div class="day-title">Day 18: Introduction to Generative AI</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="day-item">
+                                    <div class="day-title">Day 19: Prompt Engineering Basics</div>
+                                </div>
+                                <div class="day-item">
+                                    <div class="day-title">Day 20: Working with Open Source AI Models</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-pane fade" id="month2" role="tabpanel" aria-labelledby="month2-tab">
+                    <div class="week-card">
+                        <h3 class="week-title">Week 5: Hugging Face and Transformers</h3>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="day-item">
+                                    <div class="day-title">Day 21: Introduction to Hugging Face</div>
+                                </div>
+                                <div class="day-item">
+                                    <div class="day-title">Day 22: Transformers Library</div>
+                                </div>
+                                <div class="day-item">
+                                    <div class="day-title">Day 23: Using Pretrained Models</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="day-item">
+                                    <div class="day-title">Day 24: Text Generation Models</div>
+                                </div>
+                                <div class="day-item">
+                                    <div class="day-title">Day 25: Text Summarization Project</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="week-card">
+                        <h3 class="week-title">Week 6: Generative AI Projects</h3>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="day-item">
+                                    <div class="day-title">Day 26: Chatbot Development using Transformers</div>
+                                </div>
+                                <div class="day-item">
+                                    <div class="day-title">Day 27: AI Text Generator Project</div>
+                                </div>
+                                <div class="day-item">
+                                    <div class="day-title">Day 28: AI Content Writer</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="day-item">
+                                    <div class="day-title">Day 29: AI Code Generator</div>
+                                </div>
+                                <div class="day-item">
+                                    <div class="day-title">Day 30: Mini Project Submission</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="week-card">
+                        <h3 class="week-title">Week 7: Advanced AI Applications</h3>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="day-item">
+                                    <div class="day-title">Day 31: Image Generation Models</div>
+                                </div>
+                                <div class="day-item">
+                                    <div class="day-title">Day 32: Using Stable Diffusion</div>
+                                </div>
+                                <div class="day-item">
+                                    <div class="day-title">Day 33: AI Image Generator Project</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="day-item">
+                                    <div class="day-title">Day 34: AI Resume Generator</div>
+                                </div>
+                                <div class="day-item">
+                                    <div class="day-title">Day 35: AI Email Generator</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="week-card">
+                        <h3 class="week-title">Week 8: Deployment and Final Project</h3>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="day-item">
+                                    <div class="day-title">Day 36: Introduction to Model Deployment</div>
+                                </div>
+                                <div class="day-item">
+                                    <div class="day-title">Day 37: Deploying AI Apps using Hugging Face Spaces</div>
+                                </div>
+                                <div class="day-item">
+                                    <div class="day-title">Day 38: Gradio Interface for AI Apps</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="day-item">
+                                    <div class="day-title">Day 39: Final Project Development</div>
+                                </div>
+                                <div class="day-item">
+                                    <div class="day-title">Day 40: Project Presentation and Internship Completion</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-pane fade" id="deliverables" role="tabpanel" aria-labelledby="deliverables-tab">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h3 class="mb-4">Internship Projects</h3>
+                            <p>Students will complete 5 Real Time Projects:</p>
+                            <ul class="list-group mb-4">
+                                <li class="list-group-item bg-transparent text-light border-secondary">Project 1: AI Chatbot using Transformers</li>
+                                <li class="list-group-item bg-transparent text-light border-secondary">Project 2: AI Content Generator</li>
+                                <li class="list-group-item bg-transparent text-light border-secondary">Project 3: AI Text Summarizer</li>
+                                <li class="list-group-item bg-transparent text-light border-secondary">Project 4: AI Image Generator</li>
+                                <li class="list-group-item bg-transparent text-light border-secondary">Project 5: Generative AI Web App deployed on Hugging Face</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h3 class="mb-4">Tools and Technologies</h3>
+                            <div class="d-flex flex-wrap gap-2 mb-4">
+                                <span class="badge bg-primary p-2">Python</span>
+                                <span class="badge bg-primary p-2">NumPy</span>
+                                <span class="badge bg-primary p-2">Pandas</span>
+                                <span class="badge bg-primary p-2">Matplotlib</span>
+                                <span class="badge bg-primary p-2">Seaborn</span>
+                                <span class="badge bg-primary p-2">Transformers</span>
+                                <span class="badge bg-primary p-2">Hugging Face</span>
+                                <span class="badge bg-primary p-2">Gradio</span>
+                                <span class="badge bg-primary p-2">Generative AI Models</span>
+                            </div>
+                            
+                            <h3 class="mb-4">Certification</h3>
+                            <ul class="list-group">
+                                <li class="list-group-item bg-transparent text-light border-secondary"><i class="fas fa-check-circle text-success me-2"></i>Certificate of Training</li>
+                                <li class="list-group-item bg-transparent text-light border-secondary"><i class="fas fa-check-circle text-success me-2"></i>Internship Certificate</li>
+                                <li class="list-group-item bg-transparent text-light border-secondary"><i class="fas fa-check-circle text-success me-2"></i>5 AI Projects</li>
+                                <li class="list-group-item bg-transparent text-light border-secondary"><i class="fas fa-check-circle text-success me-2"></i>GitHub Project Portfolio</li>
+                                <li class="list-group-item bg-transparent text-light border-secondary"><i class="fas fa-check-circle text-success me-2"></i>Hugging Face Deployment</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects-section" id="projects">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 section-title">Internship Projects</h2>
+                <p class="lead text-muted">Build real-world AI applications during your internship</p>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="project-card text-center">
+                        <div class="project-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h3>AI Chatbot</h3>
+                        <p class="text-muted">Build an intelligent chatbot using Transformers that can understand and respond to user queries naturally.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="project-card text-center">
+                        <div class="project-icon">
+                            <i class="fas fa-pen-fancy"></i>
+                        </div>
+                        <h3>AI Content Generator</h3>
+                        <p class="text-muted">Create a content generation tool that can produce articles, blogs, and marketing copy automatically.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="project-card text-center">
+                        <div class="project-icon">
+                            <i class="fas fa-compress-alt"></i>
+                        </div>
+                        <h3>AI Text Summarizer</h3>
+                        <p class="text-muted">Develop a text summarization tool that can condense long documents into concise summaries.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="project-card text-center">
+                        <div class="project-icon">
+                            <i class="fas fa-image"></i>
+                        </div>
+                        <h3>AI Image Generator</h3>
+                        <p class="text-muted">Build an image generation application using Stable Diffusion that creates images from text descriptions.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="project-card text-center">
+                        <div class="project-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <h3>Generative AI Web App</h3>
+                        <p class="text-muted">Deploy a complete Generative AI web application on Hugging Face Spaces with a Gradio interface.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="project-card text-center">
+                        <div class="project-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3>AI Code Generator</h3>
+                        <p class="text-muted">Create a tool that can generate code snippets based on natural language descriptions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 section-title">Student Success Stories</h2>
+                <p class="lead text-muted">Hear from our successful students</p>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text text-muted">"The Python with Generative AI course was a game-changer for my career. The hands-on projects and expert guidance helped me land a job as an AI developer."</p>
+                        <p class="testimonial-author mt-3 fw-bold">- Ravi Kumar</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text text-muted">"I had no prior coding experience, but the course started from scratch and made everything easy to understand. The facilities and support were excellent!"</p>
+                        <p class="testimonial-author mt-3 fw-bold">- Sunita Reddy</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text text-muted">"The internship projects gave me real-world experience that I could showcase in my portfolio. The certificates are recognized by top companies."</p>
+                        <p class="testimonial-author mt-3 fw-bold">- Arjun Patel</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="contact">
+        <div class="container">
+            <h2 class="cta-title">Ready to Start Your AI Journey?</h2>
+            <p class="cta-subtitle">Join our Python with Generative AI course and internship program today</p>
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="d-flex justify-content-center flex-wrap gap-3">
+                        <!-- Updated Registration Link -->
+                        <a href="https://forms.gle/7hMKR76kkDAcHTat5" target="_blank" class="btn-hero btn-light">
+                            <i class="fas fa-rocket"></i> Register Now - Just ₹199
+                        </a>
+                        <!-- Updated WhatsApp Number -->
+                        <a href="https://wa.me/919492321556" target="_blank" class="btn-hero btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> WhatsApp Us
+                        </a>
+                    </div>
+                    <div class="mt-4 text-center">
+                        <p><i class="fas fa-calendar-alt me-2"></i> Next Batch: March 23rd, 2026</p>
+                        <p><i class="fas fa-users me-2"></i> Limited Seats Available</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="footer-logo">Xpert Champ x Think Champ</div>
+                    <p class="text-muted">A powerful collaboration to empower students with cutting-edge technology skills for a brighter future.</p>
+                    <p class="small text-muted">Think Champ Pvt Ltd CIN: U80902AP2021PTC118157</p>
+                    <div class="social-icons mt-3">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="text-white mb-3">Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Courses</a></li>
+                        <li><a href="#">Internship Programs</a></li>
+                        <li><a href="#">Success Stories</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="text-white mb-3">Contact Information</h5>
+                    <ul class="footer-links">
+                        <!-- Updated Phone Number -->
+                        <li><i class="fas fa-phone me-2"></i> +91 9492321556</li>
+                        <!-- Updated WhatsApp Number -->
+                        <li><i class="fab fa-whatsapp me-2"></i> +91 9492321556</li>
+                        <li><i class="fas fa-envelope me-2"></i> xpertchampspvtltd@gmail.com</li>
+                        <li><i class="fas fa-map-marker-alt me-2"></i> Tirupati, Andhra Pradesh</li>
+                        <li><i class="fas fa-award me-2"></i> AICTE Recognized Platform</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 Xpert Champ in Collaboration with Think Champ Pvt Ltd. All Rights Reserved.</p>
+                <p>AICTE Recognized | ISO Certified | MSME Registered</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <!-- Updated WhatsApp Number -->
+    <a href="https://wa.me/919492321556" target="_blank" class="floating-whatsapp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Timer countdown to March 23rd, 2026
+        function startTimer() {
+            const countDownDate = new Date("March 23, 2026 00:00:00").getTime();
+            
+            const timerInterval = setInterval(function() {
+                const now = new Date().getTime();
+                const distance = countDownDate - now;
+                
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                
+                document.getElementById("days").innerHTML = days.toString().padStart(2, '0');
+                document.getElementById("hours").innerHTML = hours.toString().padStart(2, '0');
+                document.getElementById("minutes").innerHTML = minutes.toString().padStart(2, '0');
+                document.getElementById("seconds").innerHTML = seconds.toString().padStart(2, '0');
+                
+                if (distance < 0) {
+                    clearInterval(timerInterval);
+                    document.getElementById("timer").innerHTML = '<div style="color: #4ade80; font-size: 1.5rem; font-weight: 700;">BATCH STARTED!</div>';
+                }
+            }, 1000);
+        }
+        
+        startTimer();
+        
+        // Scroll to top functionality
+        const scrollTopBtn = document.getElementById('scrollTop');
+        
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                scrollTopBtn.classList.add('active');
+            } else {
+                scrollTopBtn.classList.remove('active');
+            }
+        });
+        
+        scrollTopBtn.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.feature-card, .project-card, .testimonial-card').forEach(card => {
+            card.style.opacity = 0;
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
